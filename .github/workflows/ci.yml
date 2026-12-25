@@ -1,4 +1,5 @@
 # Runs the tests and builds the app on every pull request, and on every push to main.
+# After a push to main, it also publishes the Docker image.
 name: CI
 
 on:
@@ -21,3 +22,25 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  image:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
