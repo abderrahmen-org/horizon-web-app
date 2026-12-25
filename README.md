@@ -16,6 +16,8 @@ npm run dev      # then open http://localhost:5173
 
 `npm run dev` shows your changes at once, and passes API calls on to http://localhost:8080. If your Horizon uses another address, set `HORIZON_URL` to it.
 
+After every merge, CI publishes the Docker image `ghcr.io/abderrahmen-org/horizon-web-app`, with the tags `latest` and the commit it was built from.
+
 ## The folders
 
 Both apps use the same layers in `src/`:
