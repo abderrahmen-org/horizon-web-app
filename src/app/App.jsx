@@ -15,7 +15,7 @@ export function App() {
       </Sky>
       <main className="page">
         <Sheet>
-          <p className="welcome-text">Your account is ready. Your news feed will be here soon.</p>
+          <p className="welcome-text">You are signed in. Your news feed will be here soon.</p>
         </Sheet>
       </main>
     </>

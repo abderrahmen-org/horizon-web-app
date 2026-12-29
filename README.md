@@ -2,7 +2,7 @@
 
 Horizon in the browser, built with React and Vite. Horizon is our university social network.
 
-You can create an account, and see that you are signed in. We build the rest card by card on [our board](https://github.com/orgs/abderrahmen-org/projects/1).
+You can create an account and sign in. We build the rest card by card on [our board](https://github.com/orgs/abderrahmen-org/projects/1).
 
 ## Run it
 
