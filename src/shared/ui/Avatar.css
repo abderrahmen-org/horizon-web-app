@@ -1,0 +1,15 @@
+/* A small horizon: a dark band under a pale sky. */
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding-bottom: calc(var(--size) * 0.12);
+  border-radius: 50%;
+  background: linear-gradient(to top, var(--deep) 17.5%, var(--pale) 17.5%);
+  color: var(--deep);
+  font-size: calc(var(--size) * 0.34);
+  font-weight: 600;
+  line-height: 1;
+}
