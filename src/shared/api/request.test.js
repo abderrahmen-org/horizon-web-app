@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { request, setToken } from './index.js';
+import { hasToken, onTokenRefused, request, setToken } from './index.js';
 
 const fetchMock = vi.fn();
 
@@ -9,6 +9,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   fetchMock.mockReset();
   setToken(null);
+  onTokenRefused(() => {});
 });
 
 const answer = (status, body) => fetchMock.mockResolvedValue(new Response(body, { status }));
@@ -69,4 +70,40 @@ it('says so when Horizon cannot be reached', async () => {
     message: "Horizon can't be reached. Check your connection and try again.",
     status: 0,
   });
+});
+
+it('forgets a refused token and tells the app', async () => {
+  const refused = vi.fn();
+  onTokenRefused(refused);
+  setToken('old');
+  answer(401, '{"error":"Sign in first"}');
+  await expect(request('/api/users/me')).rejects.toMatchObject({ status: 401 });
+  expect(hasToken()).toBe(false);
+  expect(refused).toHaveBeenCalledOnce();
+});
+
+it('keeps the token after any other error', async () => {
+  setToken('abc');
+  answer(500, '{"error":"Something went wrong"}');
+  await expect(request('/api/users/me')).rejects.toMatchObject({ status: 500 });
+  fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
+  await expect(request('/api/users/me')).rejects.toMatchObject({ status: 0 });
+  expect(hasToken()).toBe(true);
+});
+
+it('does not call a wrong password a refused token', async () => {
+  const refused = vi.fn();
+  onTokenRefused(refused);
+  answer(401, '{"error":"Wrong email or password"}');
+  await expect(request('/api/auth/login', { method: 'POST', body: {} })).rejects.toMatchObject({ status: 401 });
+  expect(refused).not.toHaveBeenCalled();
+});
+
+it('keeps a new token when a late answer refuses the old one', async () => {
+  setToken('old');
+  answer(401, '{"error":"Sign in first"}');
+  const late = request('/api/users/me');
+  setToken('new');
+  await expect(late).rejects.toMatchObject({ status: 401 });
+  expect(hasToken()).toBe(true);
 });

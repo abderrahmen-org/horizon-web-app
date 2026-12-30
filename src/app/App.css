@@ -1,7 +1,28 @@
+.top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 10px;
+}
+
+.top-bar .logo {
+  min-height: 44px;
+}
+
 .welcome-title {
-  padding-top: 84px;
+  padding-top: 12px;
 }
 
 .welcome-text {
+  margin: 0;
+}
+
+.start-problem {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.start-problem p {
   margin: 0;
 }

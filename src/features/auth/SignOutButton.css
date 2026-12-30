@@ -1,0 +1,48 @@
+.sign-out {
+  position: relative;
+}
+
+.sign-out button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sign-out button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.sign-out button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The page's outline is blue, which is hard to see on a blue sky. */
+.sign-out button:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* A small card over the page, so the message moves nothing and is easy to read on every sky. */
+.sign-out p {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  width: 280px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--error);
+  font-size: 14px;
+  box-shadow: 0 4px 16px rgb(16 27 51 / 0.2);
+}
