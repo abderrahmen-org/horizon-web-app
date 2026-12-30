@@ -5,6 +5,10 @@
   font-weight: 500;
 }
 
+.field-box {
+  position: relative;
+}
+
 .field input,
 .field textarea {
   display: block;

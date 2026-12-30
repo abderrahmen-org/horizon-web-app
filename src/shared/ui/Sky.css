@@ -27,11 +27,30 @@
   fill: color-mix(in srgb, var(--mid) 39%, var(--low));
 }
 
+.sky-tall {
+  align-self: start;
+  min-height: max(78vh, 620px); /* in a low window, the sun stays below the text */
+}
+
+.sky-tall .campus {
+  left: max(0px, 50% - 640px);
+  width: 705px;
+}
+
 /* On a small screen the sheet covers the bottom of the sky, so the campus stands on the sheet. */
 @media (max-width: 900px) {
   .campus {
     right: 0;
     bottom: 56px;
+    left: auto;
+    width: 300px;
+  }
+
+  .sky-tall {
+    min-height: 0;
+  }
+
+  .sky-tall .campus {
     left: auto;
     width: 300px;
   }

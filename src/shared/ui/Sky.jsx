@@ -3,12 +3,13 @@ import { SKIES, skyAt } from './skies.js';
 import './Sky.css';
 
 // The top of a page. It shows the sky of the moment, or the one you give it, such as a person's own sky.
-export function Sky({ sky, children }) {
+// tall fills most of the screen, with a bigger campus and sun, for the page before you sign in.
+export function Sky({ sky, tall = false, children }) {
   const now = useSkyOfTheMoment();
   const { top, mid, low, disc, height, night } = SKIES[sky ?? now];
   return (
-    <header className="sky" style={{ '--top': top, '--mid': mid, '--low': low, '--disc': disc }}>
-      <Campus height={height} night={night} />
+    <header className={tall ? 'sky sky-tall' : 'sky'} style={{ '--top': top, '--mid': mid, '--low': low, '--disc': disc }}>
+      <Campus height={tall ? height * 1.5 : height} radius={tall ? 55 : 38} night={night} />
       <div className="sky-content">{children}</div>
     </header>
   );
@@ -33,7 +34,7 @@ const WINDOWS = [
 ];
 
 // The sun or the moon behind the campus. The ground is at y = 160. Screen readers skip it.
-function Campus({ height, night }) {
+function Campus({ height, radius, night }) {
   return (
     <svg className="campus" viewBox="0 0 460 160" aria-hidden="true">
       <defs>
@@ -43,8 +44,8 @@ function Campus({ height, night }) {
           <stop offset="1" stopColor="var(--disc)" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <circle cx="190" cy={160 - height} r="100" fill="url(#glow)" />
-      <circle cx="190" cy={160 - height} r="38" fill="var(--disc)" />
+      <circle cx="190" cy={160 - height} r={radius * 2.6} fill="url(#glow)" />
+      <circle cx="190" cy={160 - height} r={radius} fill="var(--disc)" />
       <path className="hill" d="M26 160Q234 118 442 160z" />
       <g className="buildings">
         <circle cx="82" cy="151" r="9" />
