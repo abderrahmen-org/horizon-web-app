@@ -1,0 +1,48 @@
+/* The colors, the font and the page behind everything, from DESIGN.md. */
+@import '@fontsource-variable/lexend';
+
+:root {
+  --ink: #101b33;
+  --slate: #55617a;
+  --line: #e4e9f2;
+  --edge: #8792a8;
+  --ground: #f1f4fa;
+  --paper: #ffffff;
+  --cobalt: #2457c5;
+  --cobalt-soft: #e8effd;
+  --heart: #d92f47;
+  --error: #b3261e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.5 'Lexend Variable', system-ui, sans-serif;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Shows people who use the keyboard where they are. */
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* Keeps the content of every page on the same lines. */
+.page {
+  width: min(960px, 100% - 32px);
+  margin-inline: auto;
+}

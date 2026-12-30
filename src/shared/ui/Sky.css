@@ -1,0 +1,38 @@
+.sky {
+  position: relative;
+  min-height: 219px;
+  overflow: hidden;
+  background: linear-gradient(var(--top) 28%, var(--mid) 72%, var(--low));
+  color: #ffffff;
+}
+
+.sky-content {
+  position: relative;
+}
+
+/* The campus stands on the ground, to the right of the sheet. */
+.campus {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% + 76px);
+  width: 460px;
+  overflow: visible;
+}
+
+.campus .buildings {
+  fill: color-mix(in srgb, var(--top) 26%, var(--mid));
+}
+
+.campus .hill {
+  fill: color-mix(in srgb, var(--mid) 39%, var(--low));
+}
+
+/* On a small screen the sheet covers the bottom of the sky, so the campus stands on the sheet. */
+@media (max-width: 900px) {
+  .campus {
+    right: 0;
+    bottom: 56px;
+    left: auto;
+    width: 300px;
+  }
+}

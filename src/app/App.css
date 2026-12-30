@@ -1,0 +1,14 @@
+.preview-title {
+  padding-top: 84px;
+}
+
+.preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.preview-fields {
+  display: grid;
+  gap: 20px;
+}
