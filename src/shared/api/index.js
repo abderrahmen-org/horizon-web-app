@@ -1,1 +1,1 @@
-export { ApiError, request, setToken } from './request.js';
+export { ApiError, hasToken, onTokenRefused, request, setToken } from './request.js';
